@@ -10,7 +10,7 @@ const BRANCHES = [
     color: "#1E1B5C",
     glowColor: "rgba(30,27,92,0.25)",
     pdfUrl:
-      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1779280923/ORGANIZATION_CHART_-_Kolkata_fwdduw.pdf",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1782996752/ORGANIZATION_CHART_-_Kolkata1_fwdduw_ckl9nf.pdf",
     nablCode: "TC-11935",
     details: ["Head Office & Central Laboratory", "14,000 sq.ft. Facility"],
   },
@@ -20,7 +20,7 @@ const BRANCHES = [
     color: "#1E1B5C",
     glowColor: "rgba(30,27,92,0.25)",
     pdfUrl:
-      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1779280923/ORGANIZATION_CHART_-_Kolkata_fwdduw.pdf",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1782996751/ORGANIZATION_CHART_-_Kolkata2_fwdduw_zlzhij.pdf",
     nablCode: "TC-13401",
     details: ["Haridevpur Facility", "Advanced Testing Setup"],
   },

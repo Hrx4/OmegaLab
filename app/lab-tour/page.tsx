@@ -3,10 +3,30 @@
 import { motion } from 'motion/react';
 
 export default function LabTourPage() {
+  const tours = [
+    {
+      title: "Kolkata Lab-1 & Lab-2 Tour",
+      description: "Inside our Kolkata laboratories—built for precision and performance.",
+      videoUrl: "https://www.youtube.com/embed/pLIYLNYsun4",
+      addresses: [
+        { label: "Kolkata Lab 1", detail: "256A, M. G. Road, Purbasan, Thakurpukur, Kolkata - 700 063" },
+        { label: "Kolkata Lab 2", detail: "996, M. G. Road, Purbasan, Thakurpukur, Kolkata - 700 063" }
+      ]
+    },
+    {
+      title: "Siliguri Lab Tour",
+      description: "Inside our Siliguri laboratory—serving North Bengal, Sikkim & Northeast India.",
+      videoUrl: "https://www.youtube.com/embed/wK_DHCjYaUw",
+      addresses: [
+        { label: "Siliguri Lab", detail: "1052/A, Narmada Bagan, Ward No. 46, Siliguri, Darjeeling - 734003" }
+      ]
+    }
+  ];
+
   return (
     <div className="w-full bg-white min-h-[calc(100vh-200px)] pt-16 pb-24 font-montserrat">
       {/* Header Section */}
-      <div className="max-w-[1000px] mx-auto px-4 md:px-12 mb-16 text-center">
+      <div className="max-w-[1200px] mx-auto px-4 md:px-12 mb-16 text-center">
         <motion.h1
           initial={{ opacity: 0, y: -20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -25,42 +45,54 @@ export default function LabTourPage() {
         </motion.p>
       </div>
 
-      <div className="relative max-w-[800px] mx-auto px-4">
+      <div className="max-w-[1200px] mx-auto px-4 md:px-12">
         {/* Divider line */}
-        <div className="w-full h-[2px] bg-[#FF6700] mb-12"></div>
+        <div className="w-full h-[2px] bg-[#FF6700] mb-16"></div>
 
-        {/* Sub Header */}
-        <div className="text-center mb-12">
-          <h2 className="text-[#1E1B5C] font-oswald font-black text-[28px] md:text-[40px] uppercase mb-3 tracking-tight">
-            Kolkata Lab-1 & Lab-2 Tour
-          </h2>
-          <p className="text-slate-500 text-[15px] md:text-[17px] leading-relaxed max-w-2xl mx-auto">
-            Inside our Kolkata laboratories—built for precision and performance.
-          </p>
-        </div>
+        {/* Tours Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          {tours.map((tour, idx) => (
+            <motion.div
+              key={idx}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: idx * 0.2 }}
+              className="flex flex-col"
+            >
+              {/* Tour Header */}
+              <div className="text-center lg:text-left mb-6">
+                <h2 className="text-[#1E1B5C] font-oswald font-black text-[24px] md:text-[32px] uppercase mb-2 tracking-tight">
+                  {tour.title}
+                </h2>
+                <p className="text-slate-500 text-[14px] md:text-[15px] leading-relaxed min-h-[48px]">
+                  {tour.description}
+                </p>
+              </div>
 
-        {/* Video Container */}
-        <div className="w-full aspect-video rounded shadow-xl overflow-hidden mb-12 bg-black">
-          <iframe
-            width="100%"
-            height="100%"
-            src="https://www.youtube.com/embed/FoE_wLUoZOE"
-            title="OmegaLab Tour"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            referrerPolicy="strict-origin-when-cross-origin"
-            allowFullScreen
-          ></iframe>
-        </div>
+              {/* Video Container */}
+              <div className="w-full aspect-video rounded-lg shadow-xl overflow-hidden mb-6 bg-black transition-transform duration-300 hover:scale-[1.01]">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src={tour.videoUrl}
+                  title={tour.title}
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                ></iframe>
+              </div>
 
-        {/* Addresses */}
-        <div className="text-center flex flex-col gap-2 mx-auto justify-center">
-          <p className="text-[14px] md:text-[15px] font-bold text-[#222222]">
-            <span className="text-black">Kolkata Lab 1</span> :- <span className="font-normal">256A, M. G. Road, Purbasan, Thakurpukur, Kolkata - 700 063</span>
-          </p>
-          <p className="text-[14px] md:text-[15px] font-bold text-[#222222]">
-            <span className="text-black">Kolkata Lab 2</span> :- <span className="font-normal">996, M. G. Road, Purbasan, Thakurpukur, Kolkata - 700 063</span>
-          </p>
+              {/* Addresses */}
+              <div className="text-center lg:text-left flex flex-col gap-2 mt-auto">
+                {tour.addresses.map((addr, addrIdx) => (
+                  <p key={addrIdx} className="text-[14px] font-bold text-[#222222]">
+                    <span className="text-black">{addr.label}</span> :- <span className="font-normal text-slate-600">{addr.detail}</span>
+                  </p>
+                ))}
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </div>
