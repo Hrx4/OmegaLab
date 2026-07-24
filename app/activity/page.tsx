@@ -19,15 +19,11 @@ const GALLERY_SECTIONS: GallerySection[] = [
       "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264163/hdphoto1_knipbl.webp",
       "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264163/image1_nhg4pz.jpg",
       "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264167/image7_krbdam.jpg",
-      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264166/image9_beeyq9.jpg",
-      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264166/image10_wxm735.jpg",
       "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264164/hdphoto2_b59enf.webp",
       "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264164/image4_tnwav3.jpg",
-      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264165/image8_tmyi7v.jpg",
       "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264165/image5_d8ybkx.png",
       "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264166/image6_axdzj7.png",
-      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264166/image3_hom8hd.jpg",
-      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264166/image11_wcqyto.jpg"
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1783264166/image3_hom8hd.jpg"
     ]
   },
   {
