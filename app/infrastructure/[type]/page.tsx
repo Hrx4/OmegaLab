@@ -1,91 +1,251 @@
 'use client';
 
-import { motion } from 'motion/react';
+import { useState, useEffect, useCallback } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
-import { Wrench, Beaker, CheckCircle, Factory, ShieldCheck, Microscope } from 'lucide-react';
+import {
+  Wrench,
+  Beaker,
+  CheckCircle,
+  Factory,
+  ShieldCheck,
+  Microscope,
+  ChevronLeft,
+  ChevronRight,
+  Play,
+  Pause,
+  Sparkles
+} from 'lucide-react';
 import Link from 'next/link';
+import infrastructureDataRaw from '@/data/infrastructure.json';
 
 type InfrastructureKey = 'mechanical' | 'chemical' | 'civil' | 'ndt';
 
-const INFRASTRUCTURE_DATA = {
-  mechanical: {
-    title: 'Mechanical Lab Testing Instruments',
-    subtitle: 'Precision Physical Characteristics Evaluation',
-    description: 'Our mechanical testing laboratory is equipped with state-of-the-art instruments to determine the physical and mechanical properties of materials. For metal testing, our laboratory has two servo-controlled computerized Universal Testing Machines accompanied by electronic panels and super-sensitive extensometers. We also feature precision Rockwell, Brinell, and Vickers hardness testers for ferrous and non-ferrous hardness testing, alongside specialized metal pipe bending machines and Charpy Impact testing facilities. For plastic and textile testing, we utilize another automatic computerized UTM and specialized accessories, including two Hydro-pressure test setups specifically designed for plastic pipes.',
-    image: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1200&q=80',
-    icon: Wrench,
-    instruments: [
-      { name: 'Computerized Universal Testing Machines (UTM) - Metal Testing', uses: 'Two servo-controlled computerized UTMs with electronic panels and super-sensitive extensometers for high-precision tensile, compression, and shear tests.' },
-      { name: 'Hardness Testers (Rockwell, Brinell, Vickers)', uses: 'Precision hardness testing systems for both ferrous and non-ferrous materials to evaluate resistance.' },
-      { name: 'Metal Pipe Bending Machine', uses: 'Extensively used for executing reliable metal pipe bend and ductility tests.' },
-      { name: 'Charpy Impact Testing Facility', uses: 'Determining the impact toughness and energy absorption behavior of metals under high strain rates.' },
-      { name: 'Computerized UTM - Plastics & Textiles', uses: 'Automatic computerized Universal Testing Machine dedicated to evaluating plastic and textile materials.' },
-      { name: 'Hydrostatic Pressure Test Setups', uses: 'Two specialized hydrostatic pressure test setups for evaluating the strength and integrity of plastic pipes.' },
-      { name: 'Vicat Softening Temperature Machine', uses: 'Measuring the softening temperature point of polymers and plastic products (up to 300°C).' },
-      { name: 'Shore Hardness Tester', uses: 'Precise Shore A and Shore D hardness testing for rubber and elastomers.' },
-      { name: 'Opacity & Bursting Strength Tester', uses: 'Measuring the light transmission (opacity) of plastics and testing the bursting resistance of sheets.' },
-      { name: 'Coating Thickness Gauge', uses: 'Precise measurement of dry film thickness (DFT) on metallic and alloyed substrates.' },
-    ]
-  },
-  chemical: {
-    title: 'Chemical Lab Testing Instruments',
-    subtitle: 'Advanced Analytical Diagnostics',
-    description: 'Our chemical analysis laboratory is backed by advanced analytical instruments that provide precise quantification of chemical components. Equipped with an Optical Emission Spectrometer (Bruker, Germany) for metal analysis, a double beam Spectrophotometer for liquid sample analysis, and a microprocessor-based flame photometer for pozzolanic material analysis. Alongside this main equipment, the lab features numerous smart testing setups to perform complex analysis for water, metals, alloys, construction materials, chemicals, and industrial compounds.',
-    image: 'https://images.unsplash.com/photo-1532094349884-543bc11b234d?auto=format&fit=crop&w=1200&q=80',
-    icon: Beaker,
-    instruments: [
-      { name: 'Optical Emission Spectrometer (OES) - Bruker, Germany', uses: 'High-speed composition analysis and precise quantification of chemical elements in metal and alloy grades.' },
-      { name: 'Double Beam Spectrophotometer', uses: 'Advanced quantitative chemical diagnostics and light absorption measurements for liquid sample analysis.' },
-      { name: 'Microprocessor-based Flame Photometer', uses: 'Dedicated to evaluating alkali and alkaline metal concentrations in pozzolanic material analysis.' },
-      { name: 'Smart Water & Chemical Testing Setups', uses: 'Dedicated apparatus and sensors for performing complex chemical analysis on water, alloys, construction materials, and industrial compounds.' },
-      { name: 'Digital Nephelometer', uses: 'Measuring liquid sample turbidity and water quality from 0.1 to 199.9 NTU.' },
-      { name: 'Conductivity / TDS Meter', uses: 'Evaluating water electrical conductivity and total dissolved solids (ranges from 0 to 200µS, 0 to 200mS, 0 to 200ppm, and 0 to 200ppt).' },
-      { name: 'Muffle Furnace', uses: 'High-temperature sample ash determination and thermal testing (up to 1400 °C).' },
-      { name: 'Electronic Analytical Balance', uses: 'Ultra-high precision weighing with 0.0001 g (0.1 mg) resolution.' },
-    ]
-  },
-  civil: {
-    title: 'Civil Lab Testing Instruments',
-    subtitle: 'Structural Material Verification',
-    description: 'We offer robust testing infrastructure for construction and building materials. Our civil laboratory is equipped with major testing systems dedicated to verifying the structural integrity, durability, and compliance of cement, concrete, soil, aggregates, and finishing products for large-scale infrastructure and real estate projects.',
-    image: 'https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80',
-    icon: Factory,
-    instruments: [
-      { name: 'Compression Testing Machine (CTM) - 3000 KN', uses: 'High-capacity machine equipped with a flexural strength test attachment for structural concrete and cement specimens.' },
-      { name: 'Water Permeability Testing Apparatus', uses: 'Evaluating the water resistance and permeability properties of concrete and masonry products.' },
-      { name: 'Rapid Chloride Permeability Test (RCPT) Setup', uses: 'Measuring the electrical conductance of concrete to evaluate its resistance to chloride ion penetration.' },
-      { name: 'Autoclave & Thermal Conductivity Apparatus', uses: 'Testing cement soundness under high pressure/temperature, and evaluating thermal insulation properties of construction materials.' },
-      { name: 'Marshall Stability Test Setup', uses: 'Determining load capability and resistance to plastic flow of bituminous mixtures.' },
-      { name: 'Polished Stone Value (PSV) Apparatus', uses: 'Evaluating aggregate resistance to polishing and skidding for road construction materials.' },
-      { name: 'Direct Shear & Triaxial Shear Apparatus', uses: 'Determining shear strength parameters of soil specimens for geotechnical foundations.' },
-    ]
-  },
-  ndt: {
-    title: 'Non-Destructive Testing (NDT)',
-    subtitle: 'Non-Invasive Flaw Detection',
-    description: 'Our Non-Destructive Testing (NDT) division utilizes advanced equipment like Ultrasonic Pulse Velocity (Proceq, Switzerland) and Digital Rebound hammer (Proceq, Switzerland) to inspect and evaluate the properties of structures and structural components without causing any damage. We provide critical insights to guarantee long-term safety and reliability for critical industrial assets.',
-    image: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80',
-    icon: ShieldCheck,
-    instruments: [
-      { name: 'Ultrasonic Pulse Velocity (Proceq, Switzerland)', uses: 'Evaluating concrete quality, homogeneity, and detecting internal voids or cracks (range 0.01 Km/sec to 10 Km/sec).' },
-      { name: 'Digital Rebound Hammer (Proceq, Switzerland)', uses: 'Non-destructive estimation of in-situ compressive strength of hardened concrete (10 MPa to 70 MPa).' },
-      { name: 'Solid Moisture Meter', uses: 'Instantaneous moisture determination of solid materials from 0% to 100%.' },
-    ]
-  }
+interface Instrument {
+  name: string;
+  uses: string;
+}
+
+interface InfrastructureData {
+  title: string;
+  subtitle: string;
+  description: string;
+  images: string[];
+  instruments: Instrument[];
+}
+
+const ICON_MAP: Record<InfrastructureKey, React.ElementType> = {
+  mechanical: Wrench,
+  chemical: Beaker,
+  civil: Factory,
+  ndt: ShieldCheck,
 };
+
+const INFRASTRUCTURE_DATA = infrastructureDataRaw as Record<InfrastructureKey, InfrastructureData>;
+
+function ImageSlider({ images, title }: { images: string[]; title: string }) {
+  const [[page, direction], setPage] = useState([0, 0]);
+  const [isPlaying, setIsPlaying] = useState(true);
+
+  const currentIndex = Math.abs(page % images.length);
+
+  const paginate = useCallback(
+    (newDirection: number) => {
+      if (images.length <= 1) return;
+      setPage(([prevPage]) => [prevPage + newDirection, newDirection]);
+    },
+    [images.length]
+  );
+
+  useEffect(() => {
+    setPage([0, 0]);
+  }, [images]);
+
+  // Autoplay timer - works reliably across mobile and desktop
+  useEffect(() => {
+    if (images.length <= 1 || !isPlaying) return;
+    const timer = setInterval(() => {
+      paginate(1);
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [images.length, isPlaying, paginate]);
+
+  const variants = {
+    enter: (direction: number) => ({
+      x: direction > 0 ? '100%' : '-100%',
+      opacity: 0,
+    }),
+    center: {
+      zIndex: 1,
+      x: 0,
+      opacity: 1,
+    },
+    exit: (direction: number) => ({
+      zIndex: 0,
+      x: direction < 0 ? '100%' : '-100%',
+      opacity: 0,
+    }),
+  };
+
+  const hasMultiple = images.length > 1;
+
+  return (
+    <div
+      className="w-full lg:w-1/2 relative min-h-[380px] sm:min-h-[440px] lg:min-h-[540px] bg-slate-950 flex flex-col justify-between overflow-hidden group select-none shadow-2xl border-l border-white/10"
+    >
+      {/* Animated & Touch-Swipable Image Slides */}
+      <div className="absolute inset-0 w-full h-full overflow-hidden touch-pan-y">
+        <AnimatePresence initial={false} custom={direction} mode="popLayout">
+          <motion.div
+            key={page}
+            custom={direction}
+            variants={variants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{
+              x: { type: 'spring', stiffness: 300, damping: 30 },
+              opacity: { duration: 0.3 },
+            }}
+            drag={hasMultiple ? 'x' : false}
+            dragConstraints={{ left: 0, right: 0 }}
+            dragElastic={0.2}
+            onDragEnd={(_, { offset, velocity }) => {
+              const swipe = Math.abs(offset.x) * velocity.x;
+              if (swipe < -100 || offset.x < -50) {
+                paginate(1);
+              } else if (swipe > 100 || offset.x > 50) {
+                paginate(-1);
+              }
+            }}
+            className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"
+          >
+            <Image
+              src={images[currentIndex] || images[0]}
+              alt={`${title} slide ${currentIndex + 1}`}
+              fill
+              className="object-cover pointer-events-none"
+              unoptimized
+              priority
+            />
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      {/* Ambient Top & Bottom Vignette Gradient */}
+      <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-transparent to-slate-950/60 pointer-events-none z-10"></div>
+      <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/20 pointer-events-none z-10"></div>
+
+      {/* TOP BAR: Badge & Slide Count */}
+      <div className="relative z-20 p-4 sm:p-5 flex items-center justify-between">
+        <div className="flex items-center gap-2 bg-black/60 backdrop-blur-xl border border-white/15 px-3 py-1.5 rounded-full text-white shadow-lg">
+          <Sparkles size={14} className="text-[#FF6700] animate-pulse" />
+          <span className="text-xs font-semibold uppercase tracking-wider text-white/90">
+            {title.split(' ')[0]} Lab View
+          </span>
+        </div>
+
+        {hasMultiple && (
+          <div className="bg-black/60 backdrop-blur-xl border border-white/15 text-white text-xs font-mono font-bold px-3 py-1.5 rounded-full shadow-lg">
+            <span className="text-[#FF6700]">{String(currentIndex + 1).padStart(2, '0')}</span>
+            <span className="text-white/40 mx-1">/</span>
+            <span className="text-white/80">{String(images.length).padStart(2, '0')}</span>
+          </div>
+        )}
+      </div>
+
+      {/* BOTTOM SECTION: Thumbnail Strip & Small Navigation Control Group */}
+      <div className="relative z-20 p-3 sm:p-4 md:p-5 flex flex-col gap-3">
+        {hasMultiple && (
+          <div className="flex items-center justify-between gap-2 sm:gap-3">
+            {/* Horizontal Thumbnail Cards */}
+            <div className="flex items-center gap-2 overflow-x-auto scrollbar-none py-1 px-1 max-w-[65%] sm:max-w-[75%] touch-pan-x">
+              {images.map((imgUrl, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  onClick={() => setPage([idx, idx > currentIndex ? 1 : -1])}
+                  className={`relative w-10 h-10 sm:w-12 sm:h-12 md:w-13 md:h-13 rounded-lg overflow-hidden flex-shrink-0 transition-all duration-300 border-2 ${
+                    idx === currentIndex
+                      ? 'border-[#FF6700] scale-105 shadow-[0_0_15px_rgba(255,103,0,0.5)] ring-2 ring-[#FF6700]/50'
+                      : 'border-white/20 opacity-60 hover:opacity-100 hover:border-white/60 hover:scale-95'
+                  }`}
+                >
+                  <Image
+                    src={imgUrl}
+                    alt={`Thumbnail ${idx + 1}`}
+                    fill
+                    className="object-cover pointer-events-none"
+                    unoptimized
+                  />
+                </button>
+              ))}
+            </div>
+
+            {/* Small Navigation Controls (< Pause >) */}
+            <div className="flex items-center gap-1.5 flex-shrink-0">
+              <button
+                type="button"
+                onClick={() => paginate(-1)}
+                className="w-8 h-8 sm:w-9 sm:h-9 bg-black/60 hover:bg-[#FF6700] active:bg-[#FF6700] backdrop-blur-xl border border-white/20 text-white rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:scale-105 active:scale-95"
+                aria-label="Previous Slide"
+              >
+                <ChevronLeft size={18} />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setIsPlaying((prev) => !prev)}
+                className="w-8 h-8 sm:w-9 sm:h-9 bg-black/60 hover:bg-[#FF6700] active:bg-[#FF6700] backdrop-blur-xl border border-white/20 text-white rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:scale-105 active:scale-95"
+                title={isPlaying ? 'Pause Slideshow' : 'Play Slideshow'}
+              >
+                {isPlaying ? <Pause size={14} /> : <Play size={14} className="ml-0.5" />}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => paginate(1)}
+                className="w-8 h-8 sm:w-9 sm:h-9 bg-black/60 hover:bg-[#FF6700] active:bg-[#FF6700] backdrop-blur-xl border border-white/20 text-white rounded-full flex items-center justify-center transition-all duration-300 shadow-lg hover:scale-105 active:scale-95"
+                aria-label="Next Slide"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* Animated Auto-play Progress Line */}
+        {hasMultiple && (
+          <div className="w-full h-1 bg-white/10 rounded-full overflow-hidden backdrop-blur-md">
+            <motion.div
+              key={`${currentIndex}-${isPlaying}`}
+              initial={{ width: '0%' }}
+              animate={{ width: isPlaying ? '100%' : `${((currentIndex + 1) / images.length) * 100}%` }}
+              transition={{
+                duration: isPlaying ? 4.5 : 0.3,
+                ease: 'linear',
+              }}
+              className="h-full bg-gradient-to-r from-[#FF6700] to-amber-400 shadow-[0_0_10px_#FF6700]"
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
 
 export default function InfrastructurePage() {
   const params = useParams();
   const typeParam = params?.type as string;
 
   // Validate path and fallback if necessary.
-  const dataKey = INFRASTRUCTURE_DATA.hasOwnProperty(typeParam)
-    ? (typeParam as InfrastructureKey)
-    : 'mechanical';
+  const dataKey = (INFRASTRUCTURE_DATA.hasOwnProperty(typeParam)
+    ? typeParam
+    : 'mechanical') as InfrastructureKey;
 
   const data = INFRASTRUCTURE_DATA[dataKey];
-  const Icon = data.icon;
+  const Icon = ICON_MAP[dataKey] || Wrench;
 
   return (
     <div className="w-full bg-[#EFF6FF] min-h-screen pb-24">
@@ -134,28 +294,19 @@ export default function InfrastructurePage() {
           {/* Left Content */}
           <div className="w-full lg:w-1/2 p-8 md:p-12 flex flex-col justify-center">
             <div className="w-16 h-1.5 bg-[#FF6700] mb-8"></div>
-            <p className="text-slate-700 text-[16px] md:text-[18px] leading-[1.8] mb-10">
+            <p className="text-slate-700 text-[16px] md:text-[18px] leading-[1.8] mb-10 whitespace-pre-line">
               {data.description}
             </p>
 
             <div className="mt-auto">
-              <Link href="/#enquiry" className="inline-flex items-center gap-2 bg-[#1E1B5C] text-white font-bold px-8 py-4 rounded uppercase text-sm tracking-wider hover:bg-slate-800 transition-colors shadow-lg group">
+              <Link href="/#enquiry" className="inline-flex items-center gap-2 bg-[#1E1B5C] text-[#ffffff] font-bold px-8 py-4 rounded uppercase text-sm tracking-wider hover:bg-slate-800 transition-colors shadow-lg group">
                 Inquire About Testing <CheckCircle size={18} className="group-hover:text-[#FF6700] transition-colors" />
               </Link>
             </div>
           </div>
 
-          {/* Right Image */}
-          <div className="w-full lg:w-1/2 relative min-h-[300px] lg:min-h-full">
-            <Image
-              src={data.image}
-              alt={data.title}
-              fill
-              className="object-cover"
-              unoptimized
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-white via-white/20 to-transparent lg:w-32 hidden lg:block"></div>
-          </div>
+          {/* Right Image Slider */}
+          <ImageSlider images={data.images} title={data.title} />
         </div>
       </div>
 

@@ -1,0 +1,90 @@
+{
+  "mechanical": {
+    "title": "Mechanical Lab Testing Instruments",
+    "subtitle": "Precision Physical Characteristics Evaluation",
+    "description": "For metal testing our laboratory having two servo controlled computerized UNIVERSAL TESTING MACHINEs accompanied with electronic panels and super sensitive extensometers. Also we have precision Rockwell, Brinell and Vickers hardness testers for ferrous and non-ferrous hardness test. We also have metal pipe bending machine extensively used for metal pipe bend tests. Also, we have metal Charpy-Impact testing facilities.\nFor Plastic and textile, we have another automatic computerized UTM and other accessories and especially for plastic pipes we have two Hydro-pressure test setups.",
+    "images": [
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870173/Copy_of_DSC00891_rupqek.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870169/_MG_0233_sd2icm.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870168/_MG_0235_se4inx.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870168/Copy_of_DSC00890_onxu3b.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870168/_MG_0226_kxum7t.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870168/_MG_0231_acfycy.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870167/vlcsnap-2026-07-24-10h39m51s403_bei6kf.jpg"
+    ],
+    "instruments": [
+      { "name": "Computerized Universal Testing Machines (UTM) - Metal Testing", "uses": "Two servo-controlled computerized UTMs with electronic panels and super-sensitive extensometers for high-precision tensile, compression, and shear tests." },
+      { "name": "Hardness Testers (Rockwell, Brinell, Vickers)", "uses": "Precision hardness testing systems for both ferrous and non-ferrous materials to evaluate resistance." },
+      { "name": "Metal Pipe Bending Machine", "uses": "Extensively used for executing reliable metal pipe bend and ductility tests." },
+      { "name": "Charpy Impact Testing Facility", "uses": "Determining the impact toughness and energy absorption behavior of metals under high strain rates." },
+      { "name": "Computerized UTM - Plastics & Textiles", "uses": "Automatic computerized Universal Testing Machine dedicated to evaluating plastic and textile materials." },
+      { "name": "Hydrostatic Pressure Test Setups", "uses": "Two specialized hydrostatic pressure test setups for evaluating the strength and integrity of plastic pipes." },
+      { "name": "Vicat Softening Temperature Machine", "uses": "Measuring the softening temperature point of polymers and plastic products (up to 300°C)." },
+      { "name": "Shore Hardness Tester", "uses": "Precise Shore A and Shore D hardness testing for rubber and elastomers." },
+      { "name": "Opacity & Bursting Strength Tester", "uses": "Measuring the light transmission (opacity) of plastics and testing the bursting resistance of sheets." },
+      { "name": "Coating Thickness Gauge", "uses": "Precise measurement of dry film thickness (DFT) on metallic and alloyed substrates." }
+    ]
+  },
+  "chemical": {
+    "title": "Chemical Lab Testing Instruments",
+    "subtitle": "Advanced Analytical Diagnostics",
+    "description": "For metal analysis lab backed up with analytical instruments like OPTICAL EMISSION SPECTROMETER (BRUKER, Germany) that provide precise quantification of chemical components. Also, we are using double beam SPECTROPHOTOMETER for liquid sample analysis, using microprocessor based flame photometer for pozzolanic material analysis. Beside these main equipment our lab also having so many smart equipment and set up to perform complex analysis for water, metals, alloys, construction materials and chemicals and industrial compounds.",
+    "images": [
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870548/DSC07978_sfzeyz.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870548/DSC07963_xpc9sl.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870544/DSC07977_jinoq4.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870542/DSC07953_q2tgqx.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870528/Copy_of_DSC00886_sr2pkt.jpg"
+    ],
+    "instruments": [
+      { "name": "Optical Emission Spectrometer (OES) - Bruker, Germany", "uses": "High-speed composition analysis and precise quantification of chemical elements in metal and alloy grades." },
+      { "name": "Double Beam Spectrophotometer", "uses": "Advanced quantitative chemical diagnostics and light absorption measurements for liquid sample analysis." },
+      { "name": "Microprocessor-based Flame Photometer", "uses": "Dedicated to evaluating alkali and alkaline metal concentrations in pozzolanic material analysis." },
+      { "name": "Smart Water & Chemical Testing Setups", "uses": "Dedicated apparatus and sensors for performing complex chemical analysis on water, alloys, construction materials, and industrial compounds." },
+      { "name": "Digital Nephelometer", "uses": "Measuring liquid sample turbidity and water quality from 0.1 to 199.9 NTU." },
+      { "name": "Conductivity / TDS Meter", "uses": "Evaluating water electrical conductivity and total dissolved solids (ranges from 0 to 200µS, 0 to 200mS, 0 to 200ppm, and 0 to 200ppt)." },
+      { "name": "Muffle Furnace", "uses": "High-temperature sample ash determination and thermal testing (up to 1400 °C)." },
+      { "name": "Electronic Analytical Balance", "uses": "Ultra-high precision weighing with 0.0001 g (0.1 mg) resolution." }
+    ]
+  },
+  "civil": {
+    "title": "Civil Lab Testing Instruments",
+    "subtitle": "Structural Material Verification",
+    "description": "We offer robust testing infrastructure for construction and building materials. Our civil lab having major equipment like COMPRESSIN TESTING MACHINE (capacity 3000KN) with flexural strength test attachment, Water permeability equipment, RCPT, Autoclave, Thermal Conductivity apparatus, Marshall, Polish stone value, Direct shear, triaxial shear  etc which are dedicated to verifying the structural integrity, durability and compliance of cement, concrete, finishing products and soil for large-scale infrastructure and real estate projects.",
+    "images": [
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870902/DSC08000_fegfy2.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870901/_MG_0284_agjtqv.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870900/_MG_0293_ue9uar.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870900/DSC07987_gsgknb.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870899/DSC08003_qtf59e.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870898/DSC07992_k2gecl.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784870898/DSC07991_yoaucp.jpg"
+    ],
+    "instruments": [
+      { "name": "Compression Testing Machine (CTM) - 3000 KN", "uses": "High-capacity machine equipped with a flexural strength test attachment for structural concrete and cement specimens." },
+      { "name": "Water Permeability Testing Apparatus", "uses": "Evaluating the water resistance and permeability properties of concrete and masonry products." },
+      { "name": "Rapid Chloride Permeability Test (RCPT) Setup", "uses": "Measuring the electrical conductance of concrete to evaluate its resistance to chloride ion penetration." },
+      { "name": "Autoclave & Thermal Conductivity Apparatus", "uses": "Testing cement soundness under high pressure/temperature, and evaluating thermal insulation properties of construction materials." },
+      { "name": "Marshall Stability Test Setup", "uses": "Determining load capability and resistance to plastic flow of bituminous mixtures." },
+      { "name": "Polished Stone Value (PSV) Apparatus", "uses": "Evaluating aggregate resistance to polishing and skidding for road construction materials." },
+      { "name": "Direct Shear & Triaxial Shear Apparatus", "uses": "Determining shear strength parameters of soil specimens for geotechnical foundations." }
+    ]
+  },
+  "ndt": {
+    "title": "Non-Destructive Testing (NDT)",
+    "subtitle": "Non-Invasive Flaw Detection",
+    "description": "Our Non-Destructive Testing (NDT) division utilizes advanced equipment like Ultrasonic Pulse Velocity (Proceq, Switzerland), Digital Rebound hammer(Proceq, Switzerland) etc to inspect and evaluate the properties of structure and structural components without causing any damage. We provide critical insights to guarantee long-term safety and reliability for critical industrial assets.",
+    "images": [
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784871186/DSC00852_ngnwmq.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784871196/DSC00853_rgryvv.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784871199/DSC00855_k6u4ul.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784871200/DSC00854_djaumb.jpg",
+      "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784871200/DSC00860_2_psmuow.jpg"
+    ],
+    "instruments": [
+      { "name": "Ultrasonic Pulse Velocity (Proceq, Switzerland)", "uses": "Evaluating concrete quality, homogeneity, and detecting internal voids or cracks (range 0.01 Km/sec to 10 Km/sec)." },
+      { "name": "Digital Rebound Hammer (Proceq, Switzerland)", "uses": "Non-destructive estimation of in-situ compressive strength of hardened concrete (10 MPa to 70 MPa)." },
+      { "name": "Solid Moisture Meter", "uses": "Instantaneous moisture determination of solid materials from 0% to 100%." }
+    ]
+  }
+}

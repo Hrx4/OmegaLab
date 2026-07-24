@@ -1,8 +1,8 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform } from "motion/react";
+import { motion, useScroll, useTransform, AnimatePresence } from "motion/react";
 import { FlaskConical, Building2, ShieldCheck, CreditCard, BadgeCheck, MapPin, Award, Target, CheckCircle, Star, Crown, LucideIcon, TrendingUp, HeartHandshake, ServerCog, MonitorCog, Eye, Image as ImageIcon } from "lucide-react";
 import milestonesData from "@/data/milestones.json";
 
@@ -80,6 +80,75 @@ const TEAM_IMAGES = [
   "https://res.cloudinary.com/de4cnpfm1/image/upload/v1778339109/T2_ptxc7g.jpg",
   "https://res.cloudinary.com/de4cnpfm1/image/upload/v1778339108/T1_pfcuu9.jpg",
 ];
+
+function AchievementImageCard({ images, title }: { images: string[]; title: string }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  const nextSlide = useCallback(() => {
+    setCurrentIndex((prev) => (prev + 1) % images.length);
+  }, [images.length]);
+
+  const prevSlide = useCallback(() => {
+    setCurrentIndex((prev) => (prev - 1 + images.length) % images.length);
+  }, [images.length]);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const timer = setInterval(() => {
+      nextSlide();
+    }, 4000);
+    return () => clearInterval(timer);
+  }, [images.length, nextSlide]);
+
+  return (
+    <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden relative shadow-md border border-slate-100 bg-slate-50 select-none touch-pan-y">
+      <AnimatePresence mode="popLayout">
+        <motion.div
+          key={currentIndex}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.5 }}
+          drag={images.length > 1 ? 'x' : false}
+          dragConstraints={{ left: 0, right: 0 }}
+          dragElastic={0.2}
+          onDragEnd={(_, { offset, velocity }) => {
+            const swipe = Math.abs(offset.x) * velocity.x;
+            if (swipe < -100 || offset.x < -50) {
+              nextSlide();
+            } else if (swipe > 100 || offset.x > 50) {
+              prevSlide();
+            }
+          }}
+          className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"
+        >
+          <Image
+            src={images[currentIndex]}
+            alt={`${title} slide ${currentIndex + 1}`}
+            fill
+            className="object-contain p-2 pointer-events-none"
+            sizes="(max-width: 1024px) 100vw, 38vw"
+            unoptimized
+            priority={currentIndex === 0}
+          />
+        </motion.div>
+      </AnimatePresence>
+
+      {/* Progress Bar Only */}
+      {images.length > 1 && (
+        <div className="absolute bottom-0 left-0 right-0 h-1.5 bg-black/10 z-20 overflow-hidden">
+          <motion.div
+            key={currentIndex}
+            initial={{ width: '0%' }}
+            animate={{ width: '100%' }}
+            transition={{ duration: 4, ease: 'linear' }}
+            className="h-full bg-gradient-to-r from-[#FF6700] to-amber-400 shadow-[0_0_8px_#FF6700]"
+          />
+        </div>
+      )}
+    </div>
+  );
+}
 
 
 
@@ -265,31 +334,48 @@ export default function LaboratoryDetailsPage() {
               {
                 title: "COMPLIANCE",
                 description: "Following the implemented system as per ISO/IEC 17025: 2017 & transforming the framework as per the market requirement.",
-                icon: ShieldCheck
+                icon: ShieldCheck,
+                image: "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784614029/2_trtu93.jpg"
               },
               {
                 title: "Using software based equipment",
                 description: "Laboratory have different software based equipment including Spectrophotometer, CMOD, CTM, UTM etc.",
-                icon: MonitorCog
+                icon: MonitorCog,
+                images: [
+                  "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784874552/_MG_0204_nu3wpp.jpg",
+                  "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784874550/DSC07997_lvhol9.jpg",
+                  "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784874548/DSC07995_xey3jk.jpg",
+                  "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784874547/_MG_0200_ah5ikn.jpg"
+                ]
               },
               {
                 title: "Achieved multiple approvals & Recommendation from different Government & Private sector",
                 description: "Laboratory works for different sectors.",
-                icon: Award
+                icon: Award,
+                images: [
+                  "https://res.cloudinary.com/de4cnpfm1/image/upload/v1781079563/railmetro1_esjtkv.jpg",
+                  "https://res.cloudinary.com/de4cnpfm1/image/upload/v1781079564/airport_xgipgf.jpg",
+                  "https://res.cloudinary.com/de4cnpfm1/image/upload/v1781079563/bridge_qqxbag.jpg",
+                  "https://res.cloudinary.com/de4cnpfm1/image/upload/v1781079565/powerplant_lkmmke.jpg",
+                  "https://res.cloudinary.com/de4cnpfm1/image/upload/v1781079563/other_gvzmgt.jpg"
+                ]
               },
               {
                 title: "Witness Facility",
                 description: "“Allowing Laboratory test witness program as required by client.” / “Provide Test witness facility for both permanent facility and site facility”",
-                icon: Eye
+                icon: Eye,
+                image: "https://res.cloudinary.com/de4cnpfm1/image/upload/v1784875236/_MG_0280_1_p5falr.jpg"
               }
             ].map((item, idx) => {
               const isEven = idx % 2 === 0;
               const IconComp = item.icon;
               return (
                 <div key={idx} className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-8 lg:gap-12 items-center justify-between`}>
-                  {/* Image/Placeholder */}
+                  {/* Image/Placeholder/Slideshow */}
                   <div className="w-full lg:w-[38%] max-w-md">
-                    {item.image ? (
+                    {'images' in item && item.images && item.images.length > 0 ? (
+                      <AchievementImageCard images={item.images} title={item.title} />
+                    ) : 'image' in item && item.image ? (
                       <div className="w-full aspect-[4/3] rounded-3xl overflow-hidden relative shadow-md border border-slate-100 bg-slate-50">
                         <Image
                           src={item.image}
