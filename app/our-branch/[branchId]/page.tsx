@@ -178,6 +178,32 @@ export default async function BranchPage({ params }: { params: Promise<{ branchI
 
         </div>
 
+        {/* Video Tour Section (if available) */}
+        {"videoUrl" in branch && branch.videoUrl && (
+          <div className="w-full max-w-[1400px] mb-6">
+            <div className="bg-white p-6 md:p-8 rounded-3xl border border-slate-100 shadow-[0_15px_40px_rgba(30,27,92,0.06)]">
+              <div className="flex items-center gap-3 mb-6">
+                <span className="w-3 h-3 rounded-full bg-[#FF6700]"></span>
+                <h3 className="font-bold text-[#1E1B5C] text-[22px] md:text-[28px] font-oswald tracking-tight">
+                  Lab Tour Video
+                </h3>
+              </div>
+              <div className="w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-lg">
+                <iframe
+                  width="100%"
+                  height="100%"
+                  src={branch.videoUrl as string}
+                  title={`${branch.name} Tour Video`}
+                  frameBorder="0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                ></iframe>
+              </div>
+            </div>
+          </div>
+        )}
+
       </div>
     </div>
   );
