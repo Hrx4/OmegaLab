@@ -23,7 +23,7 @@ const organizationSchema = {
   description:
     "NABL ISO/IEC 17025:2017 accredited material testing laboratory offering Chemical, Mechanical, and Non-Destructive Testing across Eastern India.",
   email: "omegalabinfo98@gmail.com",
-  telephone: "+91-9064732962",
+  telephone: "+91-9432219707",
   address: {
     "@type": "PostalAddress",
     streetAddress: "256A, M. G. Road, Purbasan, Thakurpukur",
@@ -75,7 +75,7 @@ const localBusinessSchema = {
   image:
     "https://res.cloudinary.com/de4cnpfm1/image/upload/v1778247941/LOGO-_OCS_eamyrc.jpg",
   url: "https://omegalabtesting.com",
-  telephone: "+91-9064732962",
+  telephone: "+91-9432219707",
   email: "omegalabinfo98@gmail.com",
   priceRange: "$$",
   currenciesAccepted: "INR",
@@ -111,7 +111,15 @@ const localBusinessSchema = {
     {
       "@type": "LocalBusiness",
       name: "OmegaLab Kolkata Lab 1",
-      telephone: "+91-9064732962",
+      telephone: [
+        "+91-9432219707",
+        "+91-6291733376",
+        "+91-7595062925",
+        "+91-8274060640",
+        "+91-6289136764",
+        "+91-9830020628",
+        "(033) 24971903",
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: "256A, M. G. Road, Purbasan, Thakurpukur",
@@ -123,8 +131,29 @@ const localBusinessSchema = {
     },
     {
       "@type": "LocalBusiness",
+      name: "OmegaLab Kolkata Lab 2",
+      telephone: [
+        "+91-9432219707",
+        "+91-6291733376",
+        "+91-7595062925",
+        "+91-8274060640",
+        "+91-6289136764",
+        "+91-9830020628",
+        "(033) 24971903",
+      ],
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: "996, M. G. Road, Purbasan, Thakurpukur",
+        addressLocality: "Kolkata",
+        addressRegion: "West Bengal",
+        postalCode: "700063",
+        addressCountry: "IN",
+      },
+    },
+    {
+      "@type": "LocalBusiness",
       name: "OmegaLab Siliguri Lab",
-      telephone: "+91-8837368798",
+      telephone: ["+91-6291413507", "+91-9647392004", "(0353) 4503096"],
       address: {
         "@type": "PostalAddress",
         streetAddress: "1052/A, Narmada Bagan, Ward No. 46",
@@ -137,23 +166,25 @@ const localBusinessSchema = {
     {
       "@type": "LocalBusiness",
       name: "OmegaLab Ranchi Lab",
-      telephone: "+91-8837368798",
+      telephone: ["+91-8768950597", "(0651) 2912041"],
       address: {
         "@type": "PostalAddress",
         streetAddress: "2085/B, Ward No. 19/4, Bariatu Basti Hill View Road, Bariatu",
         addressLocality: "Ranchi",
         addressRegion: "Jharkhand",
+        postalCode: "834009",
         addressCountry: "IN",
       },
     },
     {
       "@type": "LocalBusiness",
       name: "OmegaLab Odisha Lab",
-      telephone: "+91-9064732962",
+      telephone: ["+91-7873553157", "(0674) 2913122"],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Plot no. 891/1572, Uttarasasana, Kousalyaganga, Pubasasan, P.S. Pipli, Dist.-Puri",
-        addressLocality: "Odisha",
+        streetAddress: "Plot no. 891/1572, Uttarasasana, Kousalyaganga, Pubasasan, P.S - Pipli, Dist.-Puri",
+        addressLocality: "Puri",
+        addressRegion: "Odisha",
         postalCode: "751002",
         addressCountry: "IN",
       },

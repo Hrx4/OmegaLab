@@ -85,12 +85,41 @@ export default async function BranchPage({ params }: { params: Promise<{ branchI
                 </div>
               )}
 
-              {branch.phone && (
-                <div className="flex items-center gap-3 mb-4 w-full text-left bg-slate-50 p-4 rounded-xl border border-slate-100">
-                  <Phone size={18} className="text-[#FF6700] shrink-0" />
-                  <a href={`tel:${branch.phone.split('/')[0].trim()}`} className="text-[14px] md:text-[15px] text-slate-700 font-bold hover:text-[#FF6700] transition-colors">
-                    {branch.phone}
-                  </a>
+              {(branch.phone || ("landline" in branch && branch.landline)) && (
+                <div className="flex items-start gap-3 mb-4 w-full text-left bg-slate-50 p-4 rounded-xl border border-slate-100">
+                  <Phone size={18} className="text-[#FF6700] shrink-0 mt-1" />
+                  <div className="flex flex-col gap-1.5 text-[14px] md:text-[15px] text-slate-700 font-bold">
+                    {branch.phone && (
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+                        {branch.phone.split(",").map((num, idx, arr) => {
+                          const trimmed = num.trim();
+                          const telHref = trimmed.replace(/\s+/g, "");
+                          return (
+                            <span key={trimmed} className="inline-flex items-center">
+                              <a
+                                href={`tel:${telHref}`}
+                                className="hover:text-[#FF6700] transition-colors whitespace-nowrap"
+                              >
+                                {trimmed}
+                              </a>
+                              {idx < arr.length - 1 && <span className="text-slate-400 ml-1">,</span>}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    )}
+                    {"landline" in branch && branch.landline && (
+                      <div className="text-[13px] md:text-[14px] text-slate-600">
+                        <span className="text-slate-400 font-semibold mr-1.5">Landline:</span>
+                        <a
+                          href={`tel:${(branch.landline as string).replace(/[^\d+]/g, "")}`}
+                          className="text-slate-700 font-bold hover:text-[#FF6700] transition-colors whitespace-nowrap"
+                        >
+                          {branch.landline as string}
+                        </a>
+                      </div>
+                    )}
+                  </div>
                 </div>
               )}
 

@@ -10,7 +10,7 @@ export default function LabTourPage() {
       videoUrl: "https://www.youtube.com/embed/pLIYLNYsun4",
       addresses: [
         { label: "Kolkata Lab 1", detail: "256A, M. G. Road, Purbasan, Thakurpukur, Kolkata - 700 063" },
-        { label: "Kolkata Lab 2", detail: "256A, M. G. Road, Purbasan, Thakurpukur, Kolkata - 700 063" }
+        { label: "Kolkata Lab 2", detail: "996, M. G. Road, Purbasan, Thakurpukur, Kolkata - 700 063" }
       ]
     },
     {
@@ -26,7 +26,7 @@ export default function LabTourPage() {
       description: "Inside our Ranchi laboratory—serving Jharkhand, Bihar & surrounding regions.",
       videoUrl: "https://www.youtube.com/embed/5pyymBDa-vU",
       addresses: [
-        { label: "Ranchi Lab", detail: "2085/B, Ward No. 19/4, Bariatu Basti Hill View Road, Bariatu, Ranchi, Jharkhand" }
+        { label: "Ranchi Lab", detail: "2085/B, Ward No. 19/4, Bariatu Basti Hill View Road, Bariatu, Ranchi, Jharkhand - 834009" }
       ]
     },
     {
@@ -34,7 +34,7 @@ export default function LabTourPage() {
       description: "Inside our Odisha laboratory—serving Odisha & Bhubaneswar region.",
       videoUrl: "https://www.youtube.com/embed/c8GTwWilyhQ",
       addresses: [
-        { label: "Odisha Lab", detail: "Plot no. 891/1572 ,Uttarasasana, Kousalyaganga, Pubasasan , P.S. Pipli, Dist.-Puri, Odisha,PIN-751002." }
+        { label: "Odisha Lab", detail: "Plot no. 891/1572, Uttarasasana, Kousalyaganga, Pubasasan, P.S - Pipli, Dist.-Puri, Odisha, PIN-751002." }
       ]
     }
   ];

@@ -63,7 +63,7 @@ const branches: Branch[] = [
     nablCode: "TC-13401",
     certImage: "https://res.cloudinary.com/de4cnpfm1/image/upload/v1778247810/KOLKATA2_wsg4cn.jpg",
     pdfLink: "https://nabl7t.s3.ap-south-1.amazonaws.com/NablCertificate/Scope-259631-TC-13401-1775295806.pdf",
-    mapEmbedUrl: "https://maps.google.com/maps?q=256A,%20M.%20G.%20Road,%20Purbasan,%20Thakurpukur,%20Kolkata&t=&z=15&ie=UTF8&iwloc=&output=embed"
+    mapEmbedUrl: "https://maps.google.com/maps?q=996,%20M.%20G.%20Road,%20Purbasan,%20Thakurpukur,%20Kolkata&t=&z=15&ie=UTF8&iwloc=&output=embed"
   },
   {
     name: "SILIGURI LAB",
@@ -117,7 +117,8 @@ const branches: Branch[] = [
     type: "collection",
     state: "Assam",
     details: [
-      "Contact details for more details: 8837368798"
+      "Paltan Bazaar, Guwahati, Assam - 781008",
+      "Contact details for more details: +91 8837368798"
     ]
   },
   {
@@ -126,7 +127,8 @@ const branches: Branch[] = [
     type: "collection",
     state: "Meghalaya",
     details: [
-      "Contact details for more details: 8837368798"
+      "Oxford hills, Shillong, Meghalaya - 793001",
+      "Contact details for more details: +91 8837368798"
     ]
   },
   {
@@ -135,7 +137,8 @@ const branches: Branch[] = [
     type: "collection",
     state: "Tripura",
     details: [
-      "Contact details for more details: 9862561693"
+      "Dhaleswar, Agartala, Tripura - 799007",
+      "Contact details for more details: +91 9862561693"
     ]
   },
   {
@@ -144,7 +147,8 @@ const branches: Branch[] = [
     type: "collection",
     state: "West Bengal",
     details: [
-      "Contact details for more details: 8768446680"
+      "Durgachak, Dist. Purba Midnapur, Haldia, West Bengal 721602",
+      "Contact details for more details: +91 8768446680"
     ]
   },
   {
@@ -153,7 +157,8 @@ const branches: Branch[] = [
     type: "collection",
     state: "West Bengal",
     details: [
-      "Contact details for more details: 9064732962"
+      "Tantigeria, Midnapore, West Bengal 721101",
+      "Contact details for more details: +91 9064732962"
     ]
   },
 ];

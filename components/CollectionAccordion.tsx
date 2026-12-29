@@ -3,11 +3,11 @@
 import { MapPin, Phone } from 'lucide-react';
 
 const COLLECTION_CENTRES = [
-  { name: "Guwahati", state: "Assam", phone: "8837368798" },
-  { name: "Shillong", state: "Meghalaya", phone: "8837368798" },
-  { name: "Agartala", state: "Tripura", phone: "9862561693" },
-  { name: "Haldia", state: "West Bengal", phone: "8768446680" },
-  { name: "Medinipur", state: "West Bengal", phone: "9064732962" }
+  { name: "Haldia", state: "West Bengal", address: "Durgachak, Dist. Purba Midnapur, Haldia, West Bengal 721602", phone: "8768446680" },
+  { name: "Medinipur", state: "West Bengal", address: "Tantigeria, Midnapore, West Bengal 721101", phone: "9064732962" },
+  { name: "Guwahati", state: "Assam", address: "Paltan Bazaar, Guwahati, Assam - 781008", phone: "8837368798" },
+  { name: "Shillong", state: "Meghalaya", address: "Oxford hills, Shillong, Meghalaya - 793001", phone: "8837368798" },
+  { name: "Agartala", state: "Tripura", address: "Dhaleswar, Agartala, Tripura - 799007", phone: "9862561693" }
 ];
 
 export default function CollectionAccordion() {
@@ -56,8 +56,12 @@ export default function CollectionAccordion() {
               <h3 className="text-[#1E1B5C] font-black text-[22px] font-oswald tracking-wide uppercase leading-tight mb-1">
                 {center.name}
               </h3>
-              <div className="text-[12px] text-slate-400 uppercase tracking-wider font-bold mb-5">
+              <div className="text-[12px] text-slate-400 uppercase tracking-wider font-bold mb-3">
                 {center.state}
+              </div>
+              <div className="flex items-start gap-2 text-[12.5px] text-slate-600 font-medium leading-relaxed mb-5">
+                <MapPin size={14} className="text-[#FF6700] shrink-0 mt-0.5" />
+                <span>{center.address}</span>
               </div>
             </div>
 
@@ -66,7 +70,7 @@ export default function CollectionAccordion() {
                 Contact Details for more info:
               </div>
               <a 
-                href={`tel:${center.phone}`}
+                href={`tel:+91${center.phone}`}
                 className="inline-flex items-center gap-2 text-[#1E1B5C] hover:text-[#FF6700] font-black text-[16px] font-montserrat transition-colors"
               >
                 <Phone size={14} className="text-[#FF6700]" />
