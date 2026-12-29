@@ -2,25 +2,36 @@
   {
     "id": "medinipur",
     "name": "MEDINIPUR",
-    "address": "C/O-Suvendu Sen, Tantigeria Town Colony, Post-Vidyasagar University, (Near - Tantigeria Rail Gate), PS- Kotuali, Dist: PaschimMedinipur, Pin-721102",
+    "address": "Tantigeria, Midnapore, West Bengal 721101",
+    "phone": "+91 9064732962",
     "image": ""
   },
   {
     "id": "haldia",
     "name": "HALDIA",
-    "address": "Ganganarayan Appartment, Durgachak, Uttarpally (Near Primary School), Haldia,Purba-Medinipur , W.B, Pin -721602.",
+    "address": "Durgachak, Dist. Purba Midnapur, Haldia, West Bengal 721602",
+    "phone": "+91 8768446680",
     "image": "https://res.cloudinary.com/de4cnpfm1/image/upload/v1779444916/Haldiacollcen_xeesyf.jpg"
   },
   {
     "id": "agartala",
     "name": "AGARTALA",
-    "address": "C/O- Dhirendra Chandra Das, East Side of Central Jail, P.O-Dhaleswar, P.S-East Agartala, Dist-West Agartala, Pin -799007.",
+    "address": "Dhaleswar, Agartala, Tripura - 799007",
+    "phone": "+91 9862561693",
     "image": "https://res.cloudinary.com/de4cnpfm1/image/upload/v1779444918/Agartalacollcen_fvdimj.jpg"
   },
   {
-    "id": "shilong",
-    "name": "SHILONG",
-    "address": "Doyantis LyngdohWard No. : 23,House No. 390, Kenchs Trace Road, Shillong – 793004 (Meghalaya)",
+    "id": "guwahati",
+    "name": "GUWAHATI",
+    "address": "Paltan Bazaar, Guwahati, Assam - 781008",
+    "phone": "+91 8837368798",
+    "image": ""
+  },
+  {
+    "id": "shillong",
+    "name": "SHILLONG",
+    "address": "Oxford hills, Shillong, Meghalaya - 793001",
+    "phone": "+91 8837368798",
     "image": ""
   }
 ]

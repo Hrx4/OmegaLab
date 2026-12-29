@@ -118,6 +118,11 @@ export default async function BranchLayout({ params, children }: Props) {
   const { branchId } = await params;
   const branch = branchesData.find((b) => b.id === branchId) || branchesData[0];
 
+  const telephones = [
+    ...(branch.phone ? branch.phone.split(",").map((p) => p.trim()).filter(Boolean) : []),
+    ...("landline" in branch && branch.landline ? [branch.landline] : []),
+  ];
+
   const branchSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
@@ -125,7 +130,7 @@ export default async function BranchLayout({ params, children }: Props) {
     image:
       "https://res.cloudinary.com/de4cnpfm1/image/upload/v1778247941/LOGO-_OCS_eamyrc.jpg",
     url: `https://omegalabtesting.com/our-branch/${branchId}`,
-    telephone: branch.phone || "+91-9064732962",
+    telephone: telephones.length > 1 ? telephones : telephones[0] || "+91-9432219707",
     email: branch.email || "omegalabinfo98@gmail.com",
     ...(branch.address && {
       address: {

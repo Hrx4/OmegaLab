@@ -1034,7 +1034,7 @@ export default function HomeSections() {
             {
               icon: "📈",
               title: "LIMS supported System",
-              desc: "First Report Delivery",
+              desc: "Fast Report Delivery",
             },
           ].map((reason, idx) => (
             <div
