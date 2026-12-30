@@ -111,6 +111,7 @@ const localBusinessSchema = {
     {
       "@type": "LocalBusiness",
       name: "OmegaLab Kolkata Lab 1",
+      email: "omegalabinfo98@gmail.com",
       telephone: [
         "+91-9432219707",
         "+91-6291733376",
@@ -132,6 +133,7 @@ const localBusinessSchema = {
     {
       "@type": "LocalBusiness",
       name: "OmegaLab Kolkata Lab 2",
+      email: "omegalabinfo98@gmail.com",
       telephone: [
         "+91-9432219707",
         "+91-6291733376",
@@ -153,6 +155,7 @@ const localBusinessSchema = {
     {
       "@type": "LocalBusiness",
       name: "OmegaLab Siliguri Lab",
+      email: "omegalabinfoslg@gmail.com",
       telephone: ["+91-6291413507", "+91-9647392004", "(0353) 4503096"],
       address: {
         "@type": "PostalAddress",
@@ -166,6 +169,7 @@ const localBusinessSchema = {
     {
       "@type": "LocalBusiness",
       name: "OmegaLab Ranchi Lab",
+      email: "omegalabranchi@gmail.com",
       telephone: ["+91-8768950597", "(0651) 2912041"],
       address: {
         "@type": "PostalAddress",
@@ -179,6 +183,7 @@ const localBusinessSchema = {
     {
       "@type": "LocalBusiness",
       name: "OmegaLab Odisha Lab",
+      email: "omegalabbbsr@gmail.com",
       telephone: ["+91-7873553157", "(0674) 2913122"],
       address: {
         "@type": "PostalAddress",
