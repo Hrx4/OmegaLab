@@ -8,7 +8,8 @@ import {
   Marker,
 } from "react-simple-maps";
 import { motion, AnimatePresence } from "motion/react";
-import { MapPin } from "lucide-react";
+import { MapPin, Phone, Mail } from "lucide-react";
+import branchesData from "../data/branches.json";
 
 const geoUrl = "/maps/india-topo.json";
 
@@ -22,6 +23,7 @@ type BranchType = "accredited" | "lab" | "collection";
 
 interface Branch {
   name: string;
+  branchId?: string;
   coordinates: [number, number];
   type: BranchType;
   state: string;
@@ -30,12 +32,17 @@ interface Branch {
   certImage?: string;
   pdfLink?: string;
   mapEmbedUrl?: string;
+  address?: string;
+  phone?: string;
+  landline?: string;
+  email?: string;
 }
 
 const branches: Branch[] = [
   // ── GREEN: NABL Accredited Laboratories ──────────────────────────────
   {
     name: "KOLKATA LAB 1",
+    branchId: "kolkata-1",
     coordinates: [88.3639, 22.5726],
     type: "accredited",
     state: "West Bengal",
@@ -52,6 +59,7 @@ const branches: Branch[] = [
   },
   {
     name: "KOLKATA LAB 2",
+    branchId: "kolkata-2",
     coordinates: [88.2339, 22.4226],
     type: "accredited",
     state: "West Bengal",
@@ -67,6 +75,7 @@ const branches: Branch[] = [
   },
   {
     name: "SILIGURI LAB",
+    branchId: "siliguri",
     coordinates: [88.4275, 26.7271],
     type: "accredited",
     state: "West Bengal",
@@ -82,6 +91,7 @@ const branches: Branch[] = [
   },
   {
     name: "RANCHI LAB",
+    branchId: "ranchi",
     coordinates: [85.3096, 23.3441],
     type: "accredited",
     state: "Jharkhand",
@@ -97,6 +107,7 @@ const branches: Branch[] = [
   },
   {
     name: "ODHISHA LAB",
+    branchId: "odisha",
     coordinates: [85.8245, 20.9517],
     type: "accredited",
     state: "Odisha",
@@ -116,9 +127,10 @@ const branches: Branch[] = [
     coordinates: [91.7362, 26.1158],
     type: "collection",
     state: "Assam",
+    address: "Paltan Bazaar, Guwahati, Assam - 781008",
+    phone: "+91 8837368798",
     details: [
-      "Paltan Bazaar, Guwahati, Assam - 781008",
-      "Contact details for more details: +91 8837368798"
+      "Paltan Bazaar, Guwahati, Assam - 781008"
     ]
   },
   {
@@ -126,9 +138,10 @@ const branches: Branch[] = [
     coordinates: [91.8833, 25.5689],
     type: "collection",
     state: "Meghalaya",
+    address: "Oxford hills, Shillong, Meghalaya - 793001",
+    phone: "+91 8837368798",
     details: [
-      "Oxford hills, Shillong, Meghalaya - 793001",
-      "Contact details for more details: +91 8837368798"
+      "Oxford hills, Shillong, Meghalaya - 793001"
     ]
   },
   {
@@ -136,9 +149,10 @@ const branches: Branch[] = [
     coordinates: [91.2868, 23.8315],
     type: "collection",
     state: "Tripura",
+    address: "Dhaleswar, Agartala, Tripura - 799007",
+    phone: "+91 9862561693",
     details: [
-      "Dhaleswar, Agartala, Tripura - 799007",
-      "Contact details for more details: +91 9862561693"
+      "Dhaleswar, Agartala, Tripura - 799007"
     ]
   },
   {
@@ -146,9 +160,10 @@ const branches: Branch[] = [
     coordinates: [88.0700, 22.0294],
     type: "collection",
     state: "West Bengal",
+    address: "Durgachak, Dist. Purba Midnapur, Haldia, West Bengal 721602",
+    phone: "+91 8768446680",
     details: [
-      "Durgachak, Dist. Purba Midnapur, Haldia, West Bengal 721602",
-      "Contact details for more details: +91 8768446680"
+      "Durgachak, Dist. Purba Midnapur, Haldia, West Bengal 721602"
     ]
   },
   {
@@ -156,9 +171,10 @@ const branches: Branch[] = [
     coordinates: [87.3204, 22.4285],
     type: "collection",
     state: "West Bengal",
+    address: "Tantigeria, Midnapore, West Bengal 721101",
+    phone: "+91 9064732962",
     details: [
-      "Tantigeria, Midnapore, West Bengal 721101",
-      "Contact details for more details: +91 9064732962"
+      "Tantigeria, Midnapore, West Bengal 721101"
     ]
   },
 ];
@@ -479,6 +495,90 @@ export default function IndiaBranchMap() {
                           </div>
                         ))}
                       </div>
+
+                      {/* Contact: Address, Phone, Landline & Email */}
+                      {(() => {
+                        const matchedBranch = activeBranch.branchId
+                          ? branchesData.find((b) => b.id === activeBranch.branchId)
+                          : undefined;
+                        const branchAddress =
+                          activeBranch.type !== "collection"
+                            ? matchedBranch?.address || activeBranch.address
+                            : undefined;
+                        const branchPhone = activeBranch.phone || matchedBranch?.phone;
+                        const branchLandline =
+                          activeBranch.landline ||
+                          (matchedBranch && "landline" in matchedBranch
+                            ? (matchedBranch.landline as string)
+                            : undefined);
+                        const branchEmail = activeBranch.email || matchedBranch?.email;
+
+                        if (!branchAddress && !branchPhone && !branchLandline && !branchEmail) {
+                          return null;
+                        }
+
+                        return (
+                          <div className="mt-4 pt-4 border-t border-white/10 flex flex-col gap-3">
+                            {branchAddress && (
+                              <div className="flex items-start gap-2.5 text-[12px] text-white/75 leading-relaxed">
+                                <MapPin size={14} className="text-[#FF6700] shrink-0 mt-0.5" />
+                                <span>{branchAddress}</span>
+                              </div>
+                            )}
+
+                            {(branchPhone || branchLandline) && (
+                              <div className="flex items-start gap-2.5 text-[12px] text-white/80">
+                                <Phone size={14} className="text-[#FF6700] shrink-0 mt-0.5" />
+                                <div className="flex flex-col gap-1">
+                                  {branchPhone && (
+                                    <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 font-semibold">
+                                      {branchPhone.split(",").map((num, idx, arr) => {
+                                        const trimmed = num.trim();
+                                        return (
+                                          <span key={trimmed} className="inline-flex items-center">
+                                            <a
+                                              href={`tel:${trimmed.replace(/\s+/g, "")}`}
+                                              className="hover:text-[#FF6700] transition-colors whitespace-nowrap"
+                                            >
+                                              {trimmed}
+                                            </a>
+                                            {idx < arr.length - 1 && (
+                                              <span className="text-white/40 ml-1">,</span>
+                                            )}
+                                          </span>
+                                        );
+                                      })}
+                                    </div>
+                                  )}
+                                  {branchLandline && (
+                                    <div className="text-[11.5px] text-white/65">
+                                      <span className="text-white/40 mr-1">Landline:</span>
+                                      <a
+                                        href={`tel:${branchLandline.replace(/[^\d+]/g, "")}`}
+                                        className="font-semibold text-white/80 hover:text-[#FF6700] transition-colors whitespace-nowrap"
+                                      >
+                                        {branchLandline}
+                                      </a>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                            )}
+
+                            {branchEmail && (
+                              <div className="flex items-center gap-2.5 text-[12px] text-white/80">
+                                <Mail size={14} className="text-[#FF6700] shrink-0" />
+                                <a
+                                  href={`mailto:${branchEmail}`}
+                                  className="font-semibold hover:text-[#FF6700] transition-colors break-all"
+                                >
+                                  {branchEmail}
+                                </a>
+                              </div>
+                            )}
+                          </div>
+                        );
+                      })()}
 
                       {/* Google Map Embed */}
                       {activeBranch.mapEmbedUrl && (
